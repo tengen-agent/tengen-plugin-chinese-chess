@@ -14,12 +14,11 @@
 
 ```bash
 # 仓库根目录安装依赖
-bun install
+pnpm install --frozen-lockfile
 
-cd packages/plugins/externals/chinese-chess
-bun run check   # tsc
-bun run test    # vitest（引擎/记谱/对弈 loop/存储 + jsdom 组件测试）
-bun run build   # dist/ + release/chinese-chess-<version>.zip（安装制品）
+pnpm run check   # tsc
+pnpm run test    # vitest（引擎/记谱/对弈 loop/存储 + jsdom 组件测试）
+pnpm run build   # dist/ + release/chinese-chess-<version>.tengenpkg（安装制品）
 ```
 
 坐标约定见 `src/game/notation.ts`：列 `a-i` 对应 x 0-8，行数字对应 y 0-9（红方底线 y=9）；中文纵线记法与 zh-chess 的 `moveStr` 语义一致，并由测试锁定。
